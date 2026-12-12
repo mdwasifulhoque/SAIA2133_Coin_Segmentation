@@ -5,6 +5,6 @@ Classical computer vision pipeline (Python, OpenCV, scikit-image) for detecting 
 ## Setup & Reproduction
 1. Create and activate a virtual environment:
    ```bash
-   python -m venv .venv
+   py -3.13 -m venv .venv
    # Windows: .venv\Scripts\activate
    # macOS/Linux: source .venv/bin/activate
