@@ -1,0 +1,25 @@
+Subtask,Image_Version,Method,Parameters,Metric_Result
+3a_Edge,Preprocessed,Sobel,"Sobel (k=3, T=40)",2.41% edge px
+3a_Edge,Preprocessed,Prewitt,"Prewitt (3x3, T=40)",2.54% edge px
+3a_Edge,Preprocessed,Roberts,"Roberts (2x2, T=40)",1.70% edge px
+3a_Edge,Preprocessed,Canny,"Canny (50, 150)",2.77% edge px
+3b_Corner,Preprocessed,Harris,"{'blockSize': 2, 'ksize': 3, 'k': 0.04, 'thresh_ratio': 0.01}",176 clusters
+3b_Blob,Preprocessed,LoG,"{'min_sigma': 15, 'max_sigma': 85, 'num_sigma': 12, 'threshold': 0.08, 'doh_thresh': 0.008, 'overlap': 0.5}",9 blobs
+3b_Blob,Preprocessed,DoG,"{'min_sigma': 15, 'max_sigma': 85, 'num_sigma': 12, 'threshold': 0.08, 'doh_thresh': 0.008, 'overlap': 0.5}",11 blobs
+3b_Blob,Preprocessed,DoH,"{'min_sigma': 15, 'max_sigma': 85, 'num_sigma': 12, 'threshold': 0.08, 'doh_thresh': 0.008, 'overlap': 0.5}",6 blobs
+3c_Edge_Study,Original,Canny,"Original | Canny S1 (50, 150)",15.60% edge px
+3c_Edge_Study,Original,Canny,"Original | Canny S2 (100, 220)",4.08% edge px
+3c_Edge_Study,Preprocessed,Canny,"Preprocessed | Canny S1 (50, 150)",2.77% edge px
+3c_Edge_Study,Preprocessed,Canny,"Preprocessed | Canny S2 (100, 220)",1.91% edge px
+3c_Corner_Study,Original,Harris,"{'blockSize': 2, 'ksize': 3, 'k': 0.04, 'thresh_ratio': 0.01}",257 clusters
+3c_Corner_Study,Original,Harris,"{'blockSize': 5, 'ksize': 3, 'k': 0.06, 'thresh_ratio': 0.05}",105 clusters
+3c_Corner_Study,Preprocessed,Harris,"{'blockSize': 2, 'ksize': 3, 'k': 0.04, 'thresh_ratio': 0.01}",176 clusters
+3c_Corner_Study,Preprocessed,Harris,"{'blockSize': 5, 'ksize': 3, 'k': 0.06, 'thresh_ratio': 0.05}",73 clusters
+3c_Blob_Study,Orig,"LoG S1 (σ=15-85, T=0.08)","Orig | LoG S1 (σ=15-85, T=0.08)",7 blobs
+3c_Blob_Study,Orig,"LoG S2 (σ=28-95, T=0.16)","Orig | LoG S2 (σ=28-95, T=0.16)",5 blobs
+3c_Blob_Study,Orig,"DoH S1 (σ=15-85, T=0.008)","Orig | DoH S1 (σ=15-85, T=0.008)",5 blobs
+3c_Blob_Study,Orig,"DoH S2 (σ=28-95, T=0.012)","Orig | DoH S2 (σ=28-95, T=0.012)",3 blobs
+3c_Blob_Study,Prep,"LoG S1 (σ=15-85, T=0.08)","Prep | LoG S1 (σ=15-85, T=0.08)",9 blobs
+3c_Blob_Study,Prep,"LoG S2 (σ=28-95, T=0.16)","Prep | LoG S2 (σ=28-95, T=0.16)",5 blobs
+3c_Blob_Study,Prep,"DoH S1 (σ=15-85, T=0.008)","Prep | DoH S1 (σ=15-85, T=0.008)",6 blobs
+3c_Blob_Study,Prep,"DoH S2 (σ=28-95, T=0.012)","Prep | DoH S2 (σ=28-95, T=0.012)",6 blobs
