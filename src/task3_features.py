@@ -19,7 +19,7 @@ MAX_DIM = 800
 
 # LoG and DoG detect bright blobs on dark backgrounds (DoH detects both).
 # Set True if coins are darker than a bright background (e.g., coins on white paper), or None to auto-detect.
-INVERT_FOR_BLOBS = None
+INVERT_FOR_BLOBS = False
 
 PARAMS = {
     # 3(a) & 3(c) Edge detection settings
@@ -34,8 +34,8 @@ PARAMS = {
     "harris_s2": {"blockSize": 5, "ksize": 3, "k": 0.06, "thresh_ratio": 0.05},  # Strict
 
     # 3(b) & 3(c) Blob detection settings (tuned for coins at MAX_DIM ~ 800px)
-    "blob_s1": {"min_sigma": 15, "max_sigma": 65, "num_sigma": 10, "threshold": 0.08, "overlap": 0.5},  # Sensitive
-    "blob_s2": {"min_sigma": 18, "max_sigma": 65, "num_sigma": 10, "threshold": 0.16, "overlap": 0.4},  # Strict
+    "blob_s1": {"min_sigma": 15, "max_sigma": 85, "num_sigma": 12, "threshold": 0.08, "doh_thresh": 0.008, "overlap": 0.5},  # Sensitive
+    "blob_s2": {"min_sigma": 28, "max_sigma": 95, "num_sigma": 12, "threshold": 0.16, "doh_thresh": 0.012, "overlap": 0.25},  # Strict
 }
 
 
@@ -139,13 +139,12 @@ def detect_blobs(gray: np.ndarray, cfg: dict, invert: bool) -> dict[str, np.ndar
         overlap=cfg["overlap"],
     )
     # DoH uses a smaller threshold scale internally; scale relative to cfg['threshold']
-    doh_thresh = cfg["threshold"] * 0.12
     blobs_doh = blob_doh(
         gray.astype(np.float64) / 255.0,
         min_sigma=cfg["min_sigma"],
         max_sigma=cfg["max_sigma"],
         num_sigma=cfg["num_sigma"],
-        threshold=doh_thresh,
+        threshold=cfg["doh_thresh"],
         overlap=cfg["overlap"],
     )
     return {"LoG": blobs_log, "DoG": blobs_dog, "DoH": blobs_doh}
@@ -275,22 +274,28 @@ def main() -> None:
     plt.savefig(os.path.join(OUT_DIR, "3c_param_study_corners.png"))
     plt.close(fig)
 
-    # 3) Blob Family Parameter Study (LoG & DoH across S1 vs S2 on Original & Preprocessed)
+# 3) Blob Family Parameter Study (LoG & DoH across S1 vs S2 on Original & Preprocessed)
     blobs_orig_s1 = detect_blobs(orig_gray, PARAMS["blob_s1"], invert=invert_blobs)
     blobs_orig_s2 = detect_blobs(orig_gray, PARAMS["blob_s2"], invert=invert_blobs)
     blobs_prep_s2 = detect_blobs(prep_gray, PARAMS["blob_s2"], invert=invert_blobs)
 
+    s1, s2 = PARAMS["blob_s1"], PARAMS["blob_s2"]
+    s1_lbl = f"σ={s1['min_sigma']}-{s1['max_sigma']}, T={s1['threshold']}"
+    s2_lbl = f"σ={s2['min_sigma']}-{s2['max_sigma']}, T={s2['threshold']}"
+    d1_lbl = f"σ={s1['min_sigma']}-{s1['max_sigma']}, T={s1['doh_thresh']}"
+    d2_lbl = f"σ={s2['min_sigma']}-{s2['max_sigma']}, T={s2['doh_thresh']}"
+
     fig, axes = plt.subplots(2, 4, figsize=(16, 8), dpi=200)
     fig.suptitle("Task 3(c) Parameter Study — Blob Family (LoG & DoH)", fontsize=12, fontweight="bold")
     blob_grid = [
-        (axes[0, 0], orig_gray, blobs_orig_s1["LoG"], "Orig | LoG S1 (T=0.08)"),
-        (axes[0, 1], orig_gray, blobs_orig_s2["LoG"], "Orig | LoG S2 (T=0.16)"),
-        (axes[0, 2], orig_gray, blobs_orig_s1["DoH"], "Orig | DoH S1 (Sensitive)"),
-        (axes[0, 3], orig_gray, blobs_orig_s2["DoH"], "Orig | DoH S2 (Strict)"),
-        (axes[1, 0], prep_gray, blobs_prep_s1["LoG"], "Prep | LoG S1 (T=0.08)"),
-        (axes[1, 1], prep_gray, blobs_prep_s2["LoG"], "Prep | LoG S2 (T=0.16)"),
-        (axes[1, 2], prep_gray, blobs_prep_s1["DoH"], "Prep | DoH S1 (Sensitive)"),
-        (axes[1, 3], prep_gray, blobs_prep_s2["DoH"], "Prep | DoH S2 (Strict)"),
+        (axes[0, 0], orig_gray, blobs_orig_s1["LoG"], f"Orig | LoG S1 ({s1_lbl})"),
+        (axes[0, 1], orig_gray, blobs_orig_s2["LoG"], f"Orig | LoG S2 ({s2_lbl})"),
+        (axes[0, 2], orig_gray, blobs_orig_s1["DoH"], f"Orig | DoH S1 ({d1_lbl})"),
+        (axes[0, 3], orig_gray, blobs_orig_s2["DoH"], f"Orig | DoH S2 ({d2_lbl})"),
+        (axes[1, 0], prep_gray, blobs_prep_s1["LoG"], f"Prep | LoG S1 ({s1_lbl})"),
+        (axes[1, 1], prep_gray, blobs_prep_s2["LoG"], f"Prep | LoG S2 ({s2_lbl})"),
+        (axes[1, 2], prep_gray, blobs_prep_s1["DoH"], f"Prep | DoH S1 ({d1_lbl})"),
+        (axes[1, 3], prep_gray, blobs_prep_s2["DoH"], f"Prep | DoH S2 ({d2_lbl})"),
     ]
     for ax, img_in, b_arr, label in blob_grid:
         metrics_rows.append(["3c_Blob_Study", label.split(" | ")[0], label.split(" | ")[1], label, f"{len(b_arr)} blobs"])
