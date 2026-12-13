@@ -8,3 +8,7 @@ Classical computer vision pipeline (Python, OpenCV, scikit-image) for detecting 
    py -3.13 -m venv .venv
    # Windows: .venv\Scripts\activate
    # macOS/Linux: source .venv/bin/activate
+Then run:
+   python -m pip install --upgrade pip
+   pip install -r requirements.txt
+   python -c "import cv2, skimage, numpy, scipy, matplotlib; print('Setup OK | OpenCV:', cv2.__version__, '| skimage:', skimage.__version__)"
