@@ -1,0 +1,10 @@
+Result,Blobs >=100px,Specks <100px,Foreground %,Change vs Otsu %
+otsu,4,7,13.07,0.0
+erosion 3x3,4,15,12.08,-7.6
+dilation 3x3,3,1,14.02,7.3
+opening 3x3,4,5,12.91,-1.2
+closing 3x3,3,2,13.19,0.9
+erosion 7x7,7,15,10.24,-21.6
+dilation 7x7,3,1,15.66,19.8
+opening 7x7,6,0,12.54,-4.1
+closing 7x7,3,1,13.68,4.7
