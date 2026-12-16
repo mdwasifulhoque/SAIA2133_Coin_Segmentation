@@ -1,0 +1,7 @@
+Method,Setting,Boundary Clarity (1-5),Noise Suppression (1-5),Target Completeness (1-5),Total (15),Visual observation
+Otsu + opening,T=102; ellipse 3x3,2,3,2,7,Top pair remains joined and dark coin interiors have holes. Small foreground fragments remain.
+Otsu + opening,T=102; ellipse 7x7,3,4,2,9,Top pair separates and some small specks disappear. The larger opening removes additional parts of the rims and interiors.
+Marker-controlled Watershed,0.40 times max Euclidean distance,4,5,4,13,Five labeled coins. The lower-left coin retains more area than at 0.65 but still has missing sections.
+Marker-controlled Watershed,0.65 times max Euclidean distance,3,5,3,11,Five labeled coins. More of the lower-left coin is assigned to the background.
+Canny + contours + fill,"50, 150; ellipse closing 5x5",3,5,5,13,Coin interiors are filled. Both adjacent pairs remain merged into two clusters plus one isolated coin.
+Canny + contours + fill,"100, 220; ellipse closing 5x5",3,5,5,13,Same three components as the lower-threshold setting. Only 16 mask pixels change.
