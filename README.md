@@ -35,9 +35,9 @@ Requires **Python 3.11–3.13**.
 2. **Create and activate a virtual environment**
    - Windows (PowerShell):
      ```powershell
-   py -3.13 -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   ```
+      py -3.13 -m venv .venv
+      .\.venv\Scripts\Activate.ps1
+      ```
    - macOS / Linux:
      ```bash
      python3 -m venv .venv
